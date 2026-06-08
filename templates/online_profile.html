@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Profile Module</title>
+
+<style>
+body { margin:0; font-family:'Segoe UI'; background:linear-gradient(135deg,#1e293b,#0f172a); color:white;}
+.header { text-align:center; padding:30px; font-size:34px; font-weight:bold;}
+.container { display:flex; width:92%; margin:auto; gap:25px;}
+.sidebar { width:28%; padding:20px; border-radius:20px; background:rgba(255,255,255,0.05);}
+.topic { padding:14px; margin:10px 0; border-radius:15px; cursor:pointer; background:#1e293b;}
+.topic.active { background:#4f8cff;}
+.content { width:72%; padding:25px; border-radius:20px; background:rgba(255,255,255,0.05);}
+.data { display:none; margin-bottom:20px; padding:15px; background:#0f172a; border-radius:10px;}
+.video-pdf-container { display:flex; gap:20px; flex-wrap:wrap;}
+.video-wrapper { flex:2; min-width:300px; display:flex; flex-direction:column; gap:15px;}
+.pdf-wrapper { flex:1; min-width:250px; display:flex; flex-direction:column; gap:10px;}
+iframe { width:100%; border-radius:10px; border:none;}
+.youtube-frame, .pdf-frame { height:300px;}
+</style>
+</head>
+
+<body>
+
+<div class="header">🌐 ONLINE PROFILE MODULE</div>
+
+<div class="container">
+
+<!-- LEFT SIDEBAR -->
+<div class="sidebar" id="topics"></div>
+
+<!-- RIGHT CONTENT -->
+<div class="content">
+<h2 id="title">Select Topic</h2>
+
+<div id="content-area">
+
+{% set topics = contents | map(attribute='title') | unique | list %}
+
+{% for topic in topics %}
+<div class="data" data-topic="{{ topic|lower }}">
+
+<h3>{{ topic }}</h3>
+
+<div class="video-pdf-container">
+
+<!-- 🎥 VIDEOS -->
+<div class="video-wrapper">
+
+{% for item in contents %}
+{% if item.title|lower == topic|lower and item.content_type|lower == "youtube" %}
+
+{% set link = item.content_link %}
+
+{% if "youtu.be" in link %}
+{% set vid = link.split('/')[-1].split('?')[0] %}
+<iframe src="https://www.youtube.com/embed/{{ vid }}" class="youtube-frame"></iframe>
+
+{% elif "watch?v=" in link %}
+{% set vid = link.split('watch?v=')[1].split('&')[0] %}
+<iframe src="https://www.youtube.com/embed/{{ vid }}" class="youtube-frame"></iframe>
+
+{% elif "/live/" in link %}
+{% set vid = link.split('/live/')[1].split('?')[0] %}
+<iframe src="https://www.youtube.com/embed/{{ vid }}" class="youtube-frame"></iframe>
+
+{% endif %}
+
+{% endif %}
+{% endfor %}
+
+</div>
+
+<!-- 📄 PDFs -->
+<div class="pdf-wrapper">
+
+{% for p in contents %}
+{% if p.title|lower == topic|lower and p.content_type|lower == "pdf" %}
+
+<iframe src="{{ p.content_link.replace('/view','/preview') }}" class="pdf-frame"></iframe>
+
+<a href="{{ p.content_link }}" target="_blank">
+<button>Open PDF</button>
+</a>
+
+{% endif %}
+{% endfor %}
+
+</div>
+
+</div>
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+const topicsList = [
+"linkedin optimization",
+"github portfolio",
+"personal branding",
+"resume alignment"
+];
+
+function loadTopics(){
+  let box = document.getElementById("topics");
+  box.innerHTML = "";
+
+  topicsList.forEach(t=>{
+    box.innerHTML += `<div class="topic" onclick="showTopic('${t}',this)">${t}</div>`;
+  });
+}
+
+function showTopic(topic, el){
+
+  document.querySelectorAll(".topic").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+
+  document.getElementById("title").innerText = topic.toUpperCase();
+
+  let all = document.querySelectorAll(".data");
+  let found = false;
+
+  all.forEach(item=>{
+    if(item.dataset.topic === topic.toLowerCase().trim()){
+      item.style.display="block";
+      found = true;
+    } else {
+      item.style.display="none";
+    }
+  });
+
+  if(!found){
+    document.getElementById("title").innerText = "No Content Available";
+  }
+}
+
+window.onload = loadTopics;
+
+</script>
+
+</body>
+</html>

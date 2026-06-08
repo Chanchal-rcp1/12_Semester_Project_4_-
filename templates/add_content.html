@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Placement Content</title>
+<style>
+body{
+margin:0;
+font-family:'Segoe UI';
+background:linear-gradient(135deg,#0f172a,#1e293b);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+}
+
+.container{
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:20px;
+width:450px;
+box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+select,input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#3b82f6;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Resource</h2>
+
+<form method="POST">
+
+<!-- CATEGORY CHECK -->
+<!-- ================= TECHNICAL ================= -->
+{% if 'technical' in category %}
+
+<select name="title" required>
+
+<option value="">Select Topic</option>
+
+<!-- PROGRAMMING -->
+<option value="C++ Programming">C++ Programming</option>
+<option value="Java Programming">Java Programming</option>
+<option value="Python Programming">Python Programming</option>
+<option value="Object-Oriented Programming (OOP)">Object-Oriented Programming (OOP)</option>
+<option value="Frontend Development">Frontend Development</option>
+<option value="Backend Development">Backend Development</option>
+<option value="Database Management Systems (DBMS)">Database Management Systems (DBMS)</option>
+<option value="API Development">API Development</option>
+<option value="Version Control (Git & GitHub)">Version Control (Git & GitHub)</option>
+
+<!-- DSA -->
+<option value="Arrays">Arrays</option>
+<option value="Linked List">Linked List</option>
+<option value="Stack">Stack</option>
+<option value="Queue">Queue</option>
+<option value="Trees">Trees</option>
+<option value="Graphs">Graphs</option>
+<option value="Dynamic Programming">Dynamic Programming</option>
+<option value="Top Interview Questions">Top Interview Questions</option>
+
+<!-- CORE -->
+<option value="Operating Systems (OS)">Operating Systems (OS)</option>
+<option value="Computer Networks (CN)">Computer Networks (CN)</option>
+<option value="Software Engineering (SE)">Software Engineering (SE)</option>
+
+</select>
+
+<!-- ================= INTERVIEW ================= -->
+<!-- ================= INTERVIEW ================= -->
+{% elif 'interview' in category %}
+
+<select name="title" required>
+
+<option value="">Select Topic</option>
+
+<!-- HR -->
+<option value="Tell Me About Yourself">Tell Me About Yourself</option>
+
+<option value="Strengths & Weaknesses">
+Strengths & Weaknesses
+</option>
+
+<option value="Why Should We Hire You">
+Why Should We Hire You
+</option>
+
+<option value="Salary & Location Questions">
+Salary & Location Questions
+</option>
+
+<!-- GD -->
+<option value="GD Basics & Rules">
+GD Basics & Rules
+</option>
+
+<option value="Body Language & Voice">
+Body Language & Voice
+</option>
+
+<option value="Conflict Handling in GD">
+Conflict Handling in GD
+</option>
+
+<option value="GD Topics List">
+GD Topics List
+</option>
+
+<!-- STRATEGY -->
+<option value="STAR Method">
+STAR Method
+</option>
+
+<option value="Virtual Interview Tips">
+Virtual Interview Tips
+</option>
+
+<option value="Pre Interview Checklist">
+Pre Interview Checklist
+</option>
+
+<option value="Post Interview Email">
+Post Interview Email
+</option>
+
+<!-- VERBAL -->
+<option value="Reading Comprehension">
+Reading Comprehension
+</option>
+
+<option value="Synonyms & Antonyms">
+Synonyms & Antonyms
+</option>
+
+<option value="Sentence Correction">
+Sentence Correction
+</option>
+
+<option value="Vocabulary">
+Vocabulary
+</option>
+
+<option value="Grammar">
+Grammar
+</option>
+
+</select>
+
+<!-- ================= COMPANY ================= -->
+{% elif 'company' in category %}
+
+<select name="title" required>
+
+<option value="">Select Company</option>
+
+<!-- SERVICE BASED -->
+<option value="TCS">TCS</option>
+<option value="Infosys">Infosys</option>
+<option value="Wipro">Wipro</option>
+<option value="Accenture">Accenture</option>
+<option value="Cognizant">Cognizant</option>
+<option value="Capgemini">Capgemini</option>
+
+<!-- PRODUCT BASED -->
+<option value="Amazon">Amazon</option>
+<option value="Google">Google</option>
+<option value="Microsoft">Microsoft</option>
+<option value="Flipkart">Flipkart</option>
+<option value="Zoho">Zoho</option>
+<option value="Adobe">Adobe</option>
+
+<!-- DREAM -->
+<option value="Atlassian">Atlassian</option>
+<option value="Nvidia">Nvidia</option>
+
+</select>
+
+<!-- ================= ONLINE PROFILE ================= -->
+{% elif 'profile' in category %}
+
+<select name="title" required>
+
+<option value="">Select Topic</option>
+
+<option value="LinkedIn Optimization">LinkedIn Optimization</option>
+<option value="GitHub Portfolio">GitHub Portfolio</option>
+<option value="Personal Branding">Personal Branding</option>
+<option value="Resume Alignment">Resume Alignment</option>
+
+</select>
+
+<!-- ================= APTITUDE ================= -->
+{% else %}
+
+<select name="title" required>
+
+<option value="">Select Topic</option>
+
+<!-- QUANT -->
+<option value="percentages">Percentages</option>
+<option value="profit & loss">Profit & Loss</option>
+<option value="time & work">Time & Work</option>
+<option value="time-speed-distance">Time Speed Distance</option>
+<option value="number system">Number System</option>
+<option value="probability">Probability</option>
+<option value="permutation & combination">Permutation & Combination</option>
+<option value="geometry">Geometry</option>
+<option value="mensuration">Mensuration</option>
+
+<!-- LOGICAL -->
+<option value="coding-decoding">Coding Decoding</option>
+<option value="blood relations">Blood Relations</option>
+<option value="syllogism">Syllogism</option>
+<option value="seating arrangements">Seating Arrangements</option>
+<option value="data sufficiency">Data Sufficiency</option>
+<option value="puzzles">Puzzles</option>
+<option value="series completion">Series Completion</option>
+<option value="analogy">Analogy</option>
+
+<!-- VERBAL -->
+<option value="reading comprehension">Reading Comprehension</option>
+<option value="synonyms">Synonyms</option>
+<option value="antonyms">Antonyms</option>
+<option value="grammar">Grammar</option>
+<option value="sentence correction">Sentence Correction</option>
+<option value="vocabulary">Vocabulary</option>
+
+</select>
+
+{% endif %}
+
+<select name="content_type" required>
+<option value="">Select Type</option>
+<option value="PDF">PDF</option>
+<option value="YouTube">YouTube</option>
+</select>
+
+<input type="text" name="content_link" placeholder="Enter link" required>
+
+<button type="submit">Add Content</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
